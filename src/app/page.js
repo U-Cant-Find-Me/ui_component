@@ -1,103 +1,131 @@
-import Image from "next/image";
-
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="min-h-screen">
+      {/* Hero */}
+      <section className="relative">
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(50%_50%_at_50%_0%,rgba(120,119,198,0.25)_0%,rgba(120,119,198,0)_60%)]" />
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24 text-center">
+          <p className="mx-auto inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-white/10 bg-white/60 dark:bg-neutral-900/60 px-3 py-1 text-xs text-foreground/70 backdrop-blur">Reusable UI components</p>
+          <h1 className="mt-4 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight">
+            <span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent">Build beautiful UIs</span>
+            <span className="block">with modern components</span>
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg text-foreground/70">
+            Copy, paste, and customize. Accessible, unstyled primitives with sensible defaults.
+          </p>
+          <div className="mt-6 flex items-center justify-center gap-3">
+            <a href="#get-started" className="inline-flex items-center justify-center rounded-md bg-foreground text-background px-4 py-2 text-sm font-medium hover:opacity-90">
+              Get Started
+            </a>
+            <a href="#components" className="inline-flex items-center justify-center rounded-md border border-black/10 dark:border-white/10 px-4 py-2 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10">
+              Browse Components
+            </a>
+          </div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+          {/* Code preview */}
+          <div className="mx-auto mt-10 max-w-5xl rounded-xl border border-black/10 dark:border-white/10 bg-white/60 dark:bg-neutral-900/60 p-4 text-left backdrop-blur">
+            <div className="mb-3 flex items-center gap-1">
+              <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
+              <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+            </div>
+            <pre className="overflow-x-auto text-sm leading-6"><code>{`import { Button } from "@/components/ui/button";
+
+export default function Example() {
+  return (
+    <div className="flex items-center gap-3">
+      <Button>Default</Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button variant="ghost">Ghost</Button>
+    </div>
+  );
+}`}</code></pre>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </section>
+
+      {/* Get Started */}
+      <section id="get-started" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Get Started</h2>
+        <p className="mt-2 text-foreground/70">Install dependencies and start building.</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          <div className="rounded-lg border border-black/10 dark:border-white/10 p-5">
+            <h3 className="font-semibold">Install</h3>
+            <pre className="mt-3 rounded bg-black/5 dark:bg-white/10 p-3 text-sm"><code>npm install react react-dom next</code></pre>
+          </div>
+          <div className="rounded-lg border border-black/10 dark:border-white/10 p-5">
+            <h3 className="font-semibold">Start dev server</h3>
+            <pre className="mt-3 rounded bg-black/5 dark:bg-white/10 p-3 text-sm"><code>npm run dev</code></pre>
+          </div>
+        </div>
+      </section>
+
+      {/* components.json anchor */}
+      <section id="componentsjson" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
+        <h3 className="text-lg font-semibold">components.json</h3>
+        <p className="mt-1 text-foreground/70">Configure your component registry and preferences.</p>
+      </section>
+
+      {/* Installation */}
+      <section id="installation" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Installation</h2>
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <div className="rounded-lg border border-black/10 dark:border-white/10 p-5">
+            <h3 className="font-semibold">Next.js</h3>
+            <pre className="mt-3 rounded bg-black/5 dark:bg-white/10 p-3 text-sm"><code>npx create-next-app@latest</code></pre>
+          </div>
+          <div className="rounded-lg border border-black/10 dark:border-white/10 p-5">
+            <h3 className="font-semibold">Vite</h3>
+            <pre className="mt-3 rounded bg-black/5 dark:bg-white/10 p-3 text-sm"><code>npm create vite@latest</code></pre>
+          </div>
+        </div>
+      </section>
+
+      {/* Theming + Dark Mode */}
+      <section id="theming" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Theming</h2>
+        <p className="mt-2 text-foreground/70">Use CSS variables and utility classes to style components your way.</p>
+      </section>
+      <section id="dark-mode" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-16">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Dark Mode</h2>
+        <p className="mt-2 text-foreground/70">First-class dark mode support using the <code>dark</code> variant.</p>
+      </section>
+
+      {/* Components grid */}
+      <section id="components" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-20">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Components</h2>
+        <p className="mt-2 text-foreground/70">Explore commonly used building blocks.</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            "Accordion",
+            "Alert",
+            "Avatar",
+            "Badge",
+            "Button",
+            "Card",
+            "Dialog",
+            "Dropdown Menu",
+            "Input",
+            "Select",
+            "Switch",
+            "Tabs",
+          ].map((name) => (
+            <a
+              key={name}
+              href={`#${name.toLowerCase().replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, "-")}`}
+              className="group rounded-lg border border-black/10 dark:border-white/10 p-4 transition-colors hover:bg-black/5 dark:hover:bg-white/10"
+            >
+              <div className="flex items-center justify-between">
+                <h3 className="font-semibold">{name}</h3>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 opacity-60 group-hover:opacity-100">
+                  <path d="M5 12h12.586l-4.293 4.293 1.414 1.414L21.414 12l-6.707-6.707-1.414 1.414L17.586 11H5v1z" />
+                </svg>
+              </div>
+              <p className="mt-1 text-sm text-foreground/70">Open the {name} docs</p>
+            </a>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
